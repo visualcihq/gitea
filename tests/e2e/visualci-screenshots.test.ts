@@ -53,11 +53,12 @@ async function seed(request: APIRequestContext) {
 }
 
 async function steady(page: Page) {
-  // Every relative time reads "3 days ago" against a frozen clock; no animations or caret.
+  // Every relative time reads "3 days ago" against a frozen clock; no animations or caret; the footer's version and
+  // page timings (they change on every commit and request) are hidden.
   await page.evaluate((iso) => {
     for (const el of document.querySelectorAll('relative-time')) el.setAttribute('datetime', iso);
   }, new Date(now.getTime() - 3 * 24 * 3600 * 1000).toISOString());
-  await page.addStyleTag({content: '*, *::before, *::after { transition: none !important; animation: none !important; caret-color: transparent !important; }'});
+  await page.addStyleTag({content: '*, *::before, *::after { transition: none !important; animation: none !important; caret-color: transparent !important; } .page-footer .left-links > span { visibility: hidden !important; }'});
   await page.waitForTimeout(200);
 }
 
@@ -71,7 +72,7 @@ const screens: Array<[string, string]> = [
   ['pull-request-files', `/${owner}/${repo}/pulls/4/files`],
   ['explore', '/explore/repos'],
   ['profile', `/${owner}`],
-  ['site-administration', '/-/admin'],
+  ['site-administration', '/-/admin/users'],
 ];
 
 test('VisualCI screenshots', async ({page, request}) => {
