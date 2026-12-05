@@ -27,20 +27,21 @@
   <script src="https://cdn.jsdelivr.net/npm/visualci-gallery@0.2.1/dist/gallery.iife.js"></script>
   <script>
     VisualCIGallery.mount(document.getElementById("screenshots"), {
+      title: null,
       manifest: "https://app.visualci.com/g/visualci-com/gitea.json",
       screens: {
-        "repository": { title: "Repository" },
-        "file": { title: "File view" },
-        "commits": { title: "Commits" },
-        "issues": { title: "Issues" },
-        "issue": { title: "An issue" },
-        "pull-request": { title: "Pull request" },
-        "pull-request-files": { title: "Files changed" },
-        "explore": { title: "Explore" },
-        "profile": { title: "Profile" },
-        "site-administration": { title: "Site administration" }
+        "screenshots/repository": { title: "Repository" },
+        "screenshots/file": { title: "File view" },
+        "screenshots/commits": { title: "Commits" },
+        "screenshots/issues": { title: "Issues" },
+        "screenshots/issue": { title: "An issue" },
+        "screenshots/pull-request": { title: "Pull request" },
+        "screenshots/pull-request-files": { title: "Files changed" },
+        "screenshots/explore": { title: "Explore" },
+        "screenshots/profile": { title: "Profile" },
+        "screenshots/site-administration": { title: "Site administration" }
       },
-      order: ["repository", "file", "commits", "issues", "issue", "pull-request", "pull-request-files", "explore", "profile", "site-administration"]
+      order: ["screenshots/repository", "screenshots/file", "screenshots/commits", "screenshots/issues", "screenshots/issue", "screenshots/pull-request", "screenshots/pull-request-files", "screenshots/explore", "screenshots/profile", "screenshots/site-administration"]
     });
   </script>
 </body>
