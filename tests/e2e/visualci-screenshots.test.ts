@@ -84,7 +84,8 @@ test('VisualCI screenshots', async ({page, request}) => {
     for (const width of [1440, 390]) {
       await page.setViewportSize({width, height: width > 500 ? 900 : 844});
       for (const [name, path] of screens) {
-        await page.goto(path, {waitUntil: 'networkidle'});
+        await page.goto(path, {waitUntil: 'load'});
+        await page.evaluate(() => document.fonts.ready);
         await steady(page);
         mkdirSync(`${out}/screenshots/${name}`, {recursive: true});
         await page.screenshot({path: `${out}/screenshots/${name}/${width}-${theme}.png`});
