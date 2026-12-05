@@ -1,0 +1,30 @@
+name: VisualCI
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: ./.github/actions/go-setup
+      - uses: ./.github/actions/node-setup
+      - run: make deps-frontend
+      - run: make frontend
+      - run: make deps-backend
+      - run: make backend
+        env:
+          TAGS: bindata
+      - run: make playwright
+      - name: Take screenshots
+        run: make test-e2e GITEA_TEST_E2E_FLAGS="--project chromium tests/e2e/visualci-screenshots.test.ts"
+        env:
+          TAGS: bindata
+          VISUALCI_OUT: ${{ github.workspace }}/visualci-out
+      - uses: DocSpring/visualci/clients/github-action@v0.2.29
+        with:
+          token: ${{ secrets.VISUALCI_TOKEN }}
+          upload: visualci-out

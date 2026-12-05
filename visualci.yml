@@ -1,0 +1,4 @@
+gallery:
+  groups:
+    - name: Gitea
+      include: ["screenshots/**"]
