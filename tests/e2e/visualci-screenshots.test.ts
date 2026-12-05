@@ -54,11 +54,12 @@ async function seed(request: APIRequestContext) {
 
 async function steady(page: Page) {
   // Every relative time reads "3 days ago" against a frozen clock; no animations or caret; the footer's version and
-  // page timings (they change on every commit and request) are hidden.
+  // page timings (they change on every commit and request) are removed, not just hidden: on a phone the footer is
+  // centred, so their varying width would move "Powered by Gitea".
   await page.evaluate((iso) => {
     for (const el of document.querySelectorAll('relative-time')) el.setAttribute('datetime', iso);
   }, new Date(now.getTime() - 3 * 24 * 3600 * 1000).toISOString());
-  await page.addStyleTag({content: '*, *::before, *::after { transition: none !important; animation: none !important; caret-color: transparent !important; } .page-footer .left-links > span { visibility: hidden !important; }'});
+  await page.addStyleTag({content: '*, *::before, *::after { transition: none !important; animation: none !important; caret-color: transparent !important; } .page-footer .left-links > span { display: none !important; }'});
   await page.waitForTimeout(200);
 }
 
