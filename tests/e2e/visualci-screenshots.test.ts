@@ -1,5 +1,5 @@
 // Screenshots of Gitea's main screens for VisualCI (fork only).
-// Run alone: `make test-e2e GITEA_TEST_E2E_FLAGS="--project chromium tests/e2e/visualci-screenshots.test.ts"`.
+// Run alone: `make test-e2e GITEA_TEST_E2E_FLAGS="--project=chromium tests/e2e/visualci-screenshots.test.ts"`.
 // Saves visualci-out/screenshots/<screen>/<width>-<theme>.png.
 import {env} from 'node:process';
 import {mkdirSync} from 'node:fs';
